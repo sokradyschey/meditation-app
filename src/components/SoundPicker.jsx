@@ -3,6 +3,7 @@ import React from "react";
 function SoundPicker({ onSoundSelect }) {
   const sounds = [
     { label: "Rain", sound: "./sounds/rain.mp3", video: "./video/rain.mp4", icon: "./svg/rain.svg" },
+    { label: "Beach", sound: "./sounds/beach.mp3", video: "./video/beach.mp4", icon: "./svg/beach.svg" },
   ];
 
   return (

@@ -4,10 +4,10 @@ import TimeSelect from "./components/TimeSelect";
 import SoundPicker from "./components/SoundPicker";
 
 function App() {
-  const [selectedSound] = useState({
-    sound: "./sounds/rain.mp3", 
-    video: "./sounds/rain.mp4", 
-  });
+  const [selectedSound, setSelectedSound] = useState(
+    { sound: "./sounds/rain.mp3", video: "./sounds/rain.mp4" },
+    { sound: "./sounds/beach.mp3", video: "./sounds/beach.mp4" }
+  );
 
   const [selectedTime, setSelectedTime] = useState(120); // default 2 min
 
@@ -15,6 +15,7 @@ function App() {
     <div className="app">
       <TimeSelect onTimeSelect={setSelectedTime} />
       <Player sound={selectedSound.sound} video={selectedSound.video} duration={selectedTime} />
+      <SoundPicker onSoundSelect={(sound) => setSelectedSound(sound)} />
     </div>
   );
 }
